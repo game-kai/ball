@@ -450,23 +450,38 @@ const pointerPosition = (x, y) => {
 }
 
 // ポインター関連
-const pointerDown = (e) => {
+const pointerDown = (x, y) => {
   if(stage === 'title') {
     stage = 'red'
     wait = 1000
   }
   pointer.down = 1
-  pointerPosition(e.clientX, e.clientY)
+  pointerPosition(x, y)
 }
-const pointerMove = (e) => {
-  pointerPosition(e.clientX, e.clientY)
+const pointerMove = (x, y) => {
+  pointerPosition(x, y)
 }
-const pointerUp = (e) => {
+const pointerUp = (x, y) => {
   pointer.down = 0
-  pointerPosition(e.clientX, e.clientY)
+  pointerPosition(x, y)
 }
 
 addEventListener('load', start)
-addEventListener('pointerdown', pointerDown)
-addEventListener('pointermove', pointerMove)
-addEventListener('pointerup', pointerUp)
+addEventListener('mousedown', (e) => {
+  pointerDown(e.clientX, e.clientY);
+})
+addEventListener('mousemove', (e) => {
+  pointerMove(e.clientX, e.clientY);
+})
+addEventListener('mouseup', (e) => {
+  pointerUp(e.clientX, e.clientY);
+})
+addEventListener('touchstart', (e) => {
+  pointerDown(e.touches[0].clientX, e.touches[0].clientY);
+})
+addEventListener('touchmove', (e) => {
+  pointerMove(e.touches[0].clientX, e.touches[0].clientY);
+})
+addEventListener('touchend', (e) => {
+  pointerUp(e.touches[0].clientX, e.touches[0].clientY);
+})
